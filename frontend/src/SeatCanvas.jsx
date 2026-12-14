@@ -2,7 +2,7 @@ import { Canvas } from '@react-three/fiber'
 import { Edges, Html, OrbitControls } from '@react-three/drei'
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 
-const colors = { available: '#382744', selected: '#FFB238', locked: '#D6456B', booked: '#49384F', unavailable: '#49384F' }
+const colors = { available: '#29292D', selected: '#E5092A', locked: '#E99A35', booked: '#39393E', unavailable: '#39393E' }
 
 function Seat({ seat, position, state, onClick }) {
   const [hovered, setHovered] = useState(false)
@@ -12,7 +12,7 @@ function Seat({ seat, position, state, onClick }) {
   const category = String(seat.category || '').toUpperCase()
   const width = category === 'RECLINER' ? 0.9 : category === 'PREMIUM' ? 0.82 : 0.74
   const backHeight = category === 'RECLINER' ? 0.57 : category === 'PREMIUM' ? 0.48 : 0.43
-  const outline = category === 'PREMIUM' ? '#D6456B' : status === 'selected' ? '#FFB238' : '#B5A6BF'
+  const outline = category === 'PREMIUM' ? '#C8102E' : status === 'selected' ? '#FF4354' : '#A1A1A6'
   return <group position={position}>
     <mesh position={[0, 0.19, 0]} castShadow receiveShadow onClick={(event) => { event.stopPropagation(); if (clickable) onClick(seat) }} onPointerOver={(event) => { event.stopPropagation(); setHovered(true); document.body.style.cursor = clickable ? 'pointer' : 'default' }} onPointerOut={() => { setHovered(false); document.body.style.cursor = 'default' }}>
       <boxGeometry args={[width, category === 'RECLINER' ? 0.4 : 0.34, category === 'RECLINER' ? 0.84 : 0.76]} />
@@ -76,16 +76,16 @@ export default function SeatCanvas({ seats, selectedIds, onToggle, resetKey }) {
   return <div className="seat-canvas">
     <div className="seat-scene">
     <Canvas shadows camera={{ position: [0, 10, 13], fov: 43 }} dpr={[1, 1.7]}>
-      <color attach="background" args={['#1C1025']} />
-      <fog attach="fog" args={['#1C1025', 15, 40]} />
+      <color attach="background" args={['#0B0B0C']} />
+      <fog attach="fog" args={['#0B0B0C', 15, 40]} />
       <ambientLight intensity={1.8} />
       <directionalLight position={[4, 8, 4]} intensity={3} castShadow shadow-mapSize={[1024, 1024]} />
       <Suspense fallback={null}>
         <mesh position={[0, 0.7, -layout.depth / 2 - 1]} rotation={[-0.22, 0, 0]}>
-          <boxGeometry args={[layout.width * 0.75, 0.13, 0.45]} /><meshStandardMaterial color="#FFB238" emissive="#FFB238" emissiveIntensity={0.3} />
+          <boxGeometry args={[layout.width * 0.75, 0.13, 0.45]} /><meshStandardMaterial color="#E5092A" emissive="#E5092A" emissiveIntensity={0.2} />
         </mesh>
         <mesh position={[0, -0.25, 0]} receiveShadow>
-          <boxGeometry args={[layout.width + 2, 0.35, layout.depth + 3]} /><meshStandardMaterial color="#2A1A36" roughness={0.94} />
+          <boxGeometry args={[layout.width + 2, 0.35, layout.depth + 3]} /><meshStandardMaterial color="#171719" roughness={0.94} />
         </mesh>
         <mesh position={[0.6, -0.065, 0]} receiveShadow>
           <boxGeometry args={[0.12, 0.025, layout.depth + 2]} /><meshStandardMaterial color="#412943" roughness={0.9} />
